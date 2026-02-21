@@ -1,0 +1,39 @@
+@charset "UTF-8";
+
+body{
+    margin:30px;
+    color:#283655;
+}
+input{
+    border:1px solid;
+}
+.hidden{
+    display:none;
+}
+.task_form{
+    padding:0 10px 30px 10px;
+    border:1px solid #4d648d;
+    width:280px;
+}
+.task_form form{
+    display:grid;
+    grid-template-columns:50px 200px;
+    gap:1rem;
+}
+.task_form input[type="date"], select{
+    width:100px;
+}
+.tasklist table{
+    width:100%;
+    border:1px solid;
+    border-collapse:collapse;
+}
+#updateDialog{
+    display:none;
+    background-color:#ffffff;
+    border:2px double;
+    width:500px;
+    position:fixed;
+    top:120px;
+    z-index:9999;
+}
