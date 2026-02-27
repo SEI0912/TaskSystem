@@ -12,7 +12,7 @@
         <div class="task_form">
             <h2>タスクの登録</h2>
 
-            <form action="/add">
+            <form action="/add" method="post">
                 <label>タスク</label>
                 <input name="task" type="text" />
                 <label>期限</label>
@@ -33,6 +33,12 @@
                         <td th:text="${task.task}"></td>
                         <td width="100px" th:text="${task.deadline}"></td>
                         <td width="50px" th:text="${task.done} ? '完了':'未完了'"></td>
+                        <td width="50px">
+                            <form action="/delete" method="post">
+                                <button type="submit" id="delete_button">削除</button>
+                                <input type="hidden" name="id" th:value="${task.id}">
+                            </form>
+                        </td>
                     </tr>
                 </tbody>
             </table>
