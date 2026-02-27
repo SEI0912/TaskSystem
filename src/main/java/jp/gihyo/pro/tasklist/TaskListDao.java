@@ -1,6 +1,6 @@
 package jp.gihyo.pro.tasklist;
 
-import jp.gihyo.pro.tasklist.HomeController.TaskItem;
+import jp.gihyo.pro.tasklist.HomeController.TaskItem;/*内部クラスの場合、importが必要*/
 
 import org.springframework.stereotype.Service;
 import org.springframework.jdbc.core.JdbcTemplate;
@@ -39,6 +39,10 @@ public class TaskListDao {
                         (Boolean)row.get("done")))
                                 .toList();
         return taskItems;
+    }
+    public int delete(String id){
+        int number = jdbcTemplate.update("DELETE FROM tasklist WHERE id = ?",id);
+        return number;
     }
 
 }
